@@ -1,0 +1,128 @@
+@startuml
+title Diagramme de séquence - Construire une audience - Côté BackEnd
+
+skinparam defaultFontName Times New Roman
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #444444
+skinparam ParticipantBackgroundColor #FDFDFD
+skinparam ActorBorderColor #444444
+skinparam LifeLineBorderColor #777777
+skinparam LifeLineBackgroundColor #F7F7F7
+
+actor "Utilisateur" as User
+boundary "Frontend React\nQueryBuilder + useAudienceBuilder" as FE
+control "audienceApi.js" as ApiJs
+control "SegmentsController" as SegmentsController
+control "AudienceController" as AudienceController
+control "SegmentTreeService" as SegmentTreeService
+control "AudienceService" as AudienceService
+control "SegmentNodeEvaluator" as Evaluator
+control "ContactsController" as ContactsController
+control "ContactDetailsService" as ContactDetailsService
+database "CrmDbContext\nEF Core" as DbContext
+database "SQL Server\nCRM Marketing DB" as SqlServer
+
+User -> FE : ouvre l'écran de construction
+FE -> ApiJs : getTree()
+ApiJs -> SegmentsController : GET /api/segments/tree
+SegmentsController -> SegmentTreeService : GetFullTreeAsync()
+SegmentTreeService -> DbContext : lire SegmentNodes actifs
+DbContext -> SqlServer : SELECT * FROM SegmentNodes\nWHERE IsActive = 1\nORDER BY SortOrder
+SqlServer --> DbContext : nœuds de segmentation
+DbContext --> SegmentTreeService : List<SegmentNode>
+SegmentTreeService -> SegmentTreeService : construire List<SegmentNodeDto>
+SegmentTreeService --> SegmentsController : arbre de segmentation
+SegmentsController --> ApiJs : 200 OK
+ApiJs --> FE : afficher l'arbre
+
+User -> FE : glisser-déposer critères\nAND / OR / EXCLUDE / popup
+FE -> FE : construire SelectionRuleDto
+
+loop Estimation automatique après modification
+  FE -> ApiJs : estimateAudience(currentRules)
+  ApiJs -> AudienceController : POST /api/audience/estimate\n{ rules }
+  AudienceController -> AudienceController : valider request.Rules
+  AudienceController -> AudienceService : EstimateAsync(rules)
+  AudienceService -> Evaluator : EstimateAsync(rules)
+  Evaluator -> Evaluator : GetContactIdsAsync(rules)
+
+  Evaluator -> DbContext : charger cache des conditions
+  DbContext -> SqlServer : SELECT * FROM SegmentNodeRuleConditions
+  SqlServer --> DbContext : conditions
+  DbContext --> Evaluator : conditions groupées par NodeCode
+
+  Evaluator -> Evaluator : EvaluateRuleAsync(rules)
+
+  alt type = group
+    Evaluator -> Evaluator : évaluer chaque règle enfant
+    Evaluator -> Evaluator : appliquer AND / OR / EXCLUDE
+  else type = leaf
+    Evaluator -> Evaluator : récupérer conditions du NodeCode
+    Evaluator -> DbContext : requête EF selon EntityName / FieldName
+    DbContext -> SqlServer : SELECT ContactId FROM table cible\nContacts, Consents, Visits,\nTransactions, Bookings, Surveys,\nEmailLogs ou SmsLogs
+    SqlServer --> DbContext : ContactIds
+    DbContext --> Evaluator : ContactIds
+  else type = popup
+    Evaluator -> DbContext : GetNodeConfigAsync(NodeCode)
+    DbContext -> SqlServer : SELECT PopupDbColumn, PopupDbFilterValue\nFROM SegmentNodes
+    SqlServer --> DbContext : configuration popup
+    DbContext --> Evaluator : configuration
+    Evaluator -> Evaluator : BuildConditionFromPopup()
+    Evaluator -> DbContext : requête EF dynamique
+    DbContext -> SqlServer : SELECT ContactId avec filtre dynamique
+    SqlServer --> DbContext : ContactIds
+    DbContext --> Evaluator : ContactIds
+  end
+
+  Evaluator -> DbContext : appliquer filtre RGPD
+  DbContext -> SqlServer : SELECT ContactId FROM Contacts\nWHERE GdprStatus IS NOT NULL
+  SqlServer --> DbContext : contacts exclus
+  DbContext --> Evaluator : ids à exclure
+  Evaluator --> AudienceService : ids filtrés
+  AudienceService --> AudienceController : AudienceEstimateDto(count)
+  AudienceController --> ApiJs : 200 OK { count }
+  ApiJs --> FE : mise à jour du compteur
+end
+
+opt Prévisualiser l'audience
+  User -> FE : clique sur Preview
+  FE -> ApiJs : previewAudience(currentRules)
+  ApiJs -> AudienceController : POST /api/audience/preview\n{ rules }
+  AudienceController -> AudienceService : PreviewAsync(rules)
+  AudienceService -> Evaluator : GetContactIdsAsync(rules)
+  Evaluator --> AudienceService : ContactIds filtrés
+  AudienceService -> DbContext : GetContactPreviewsAsync(ContactIds)
+  DbContext -> SqlServer : SELECT ContactId, FirstName, LastName,\nEmail, Mobile, Gender, City, BirthDate\nFROM Contacts WHERE ContactId IN (...)
+  SqlServer --> DbContext : contacts
+  DbContext --> AudienceService : ContactPreviewDto[]
+  AudienceService --> AudienceController : AudiencePreviewDto
+  AudienceController --> ApiJs : 200 OK
+  ApiJs --> FE : afficher la table de preview
+end
+
+opt Consulter le profil détaillé d'un contact
+  User -> FE : clique sur un contact de la preview
+  FE -> ApiJs : getContactDetails(contactId)
+  ApiJs -> ContactsController : GET /api/contacts/{contactId}/details
+  ContactsController -> ContactDetailsService : GetByIdAsync(contactId)
+  ContactDetailsService -> DbContext : charger contact et données liées
+  DbContext -> SqlServer : SELECT Contacts, Consents, Visits,\nTransactions, Bookings, Surveys,\nAudienceMembers et Audiences
+  SqlServer --> DbContext : profil complet
+  DbContext --> ContactDetailsService : données du contact
+  ContactDetailsService --> ContactsController : ContactDetailsDto
+  ContactsController --> ApiJs : 200 OK
+  ApiJs --> FE : ouvrir la modale du profil
+end
+
+note right of Evaluator
+Le moteur d'évaluation transforme les règles
+du QueryBuilder en listes de ContactIds.
+Les résultats sont combinés selon la logique
+AND, OR ou EXCLUDE, puis filtrés par RGPD.
+end note
+
+@enduml

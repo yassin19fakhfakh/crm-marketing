@@ -1,0 +1,171 @@
+.save-modal-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px;
+  background: rgba(13, 28, 47, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.save-modal-card {
+  width: min(560px, 100%);
+  border: 1px solid var(--border); border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 46px rgba(14, 32, 53, 0.24);
+  padding: 20px;
+  animation: fadeIn 0.16s ease;
+}
+
+.save-modal-title {
+  color: #123459;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px; font-weight: 800; margin-bottom: 6px;
+}
+
+.save-modal-subtitle { color: #5e7894; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.save-modal-ai-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+  border: 1px solid #b9d0e8; border-radius: 10px;
+  background: linear-gradient(145deg, #f4f9ff, #ecf4ff);
+  color: #285276;
+  height: 34px; padding: 0 12px;
+  font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 800;
+  cursor: pointer; transition: 0.14s ease;
+}
+
+.save-modal-ai-button:hover { border-color: #9fc0e0; background: #edf6ff; }
+.save-modal-ai-button:disabled { opacity: 0.62; cursor: not-allowed; }
+
+.save-modal-ai-loading {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #d3e2f0; border-radius: 11px;
+  background: #f7fbff; color: #2c5578;
+  padding: 10px 12px;
+}
+
+.save-modal-ai-loading-dot {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: #4b86bf;
+  margin-top: 6px;
+  box-shadow: 0 0 0 0 rgba(75, 134, 191, 0.4);
+  animation: aiPulse 1.5s ease infinite;
+}
+
+.save-modal-ai-loading-title {
+  color: #2a4f70;
+  font-size: 12px; font-weight: 800; line-height: 1.3;
+}
+
+.save-modal-ai-loading-text {
+  color: #607f9d;
+  font-size: 11px; font-weight: 700; line-height: 1.45;
+}
+
+.save-modal-mode-group {
+  margin-bottom: 12px;
+  border: 1px solid #d3e2f0; border-radius: 11px;
+  background: #f7fbff;
+  padding: 10px 12px;
+}
+
+.save-modal-mode-title {
+  color: #2a4f70;
+  font-size: 12px; font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.save-modal-mode-option {
+  display: flex; align-items: center; gap: 8px;
+  color: #355a7d;
+  font-size: 12px; font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.save-modal-mode-option:last-child { margin-bottom: 0; }
+
+.save-modal-mode-option input {
+  width: 14px; height: 14px;
+  accent-color: #2a5ce5;
+}
+
+.save-modal-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px;
+}
+
+.save-modal-tag {
+  display: inline-flex; align-items: center;
+  border: 1px solid #c5d9ec; border-radius: 999px;
+  background: #eef6ff; color: #345a7d;
+  padding: 4px 10px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+}
+
+.save-modal-label { display: block; color: #365775; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+
+.save-modal-input {
+  width: 100%; height: 44px;
+  border: 1px solid #bfd1e4; border-radius: 10px;
+  background: #fbfdff; color: #173656;
+  font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 700;
+  padding: 0 12px; outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.save-modal-input:focus { border-color: #78a7d5; box-shadow: 0 0 0 3px rgba(15, 106, 191, 0.14); }
+.save-modal-input::placeholder { color: #92a6bc; }
+
+.save-modal-textarea {
+  width: 100%;
+  border: 1px solid #bfd1e4; border-radius: 10px;
+  background: #fbfdff; color: #173656;
+  font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 600;
+  padding: 10px 12px; outline: none;
+  resize: vertical; min-height: 96px; max-height: 220px;
+  line-height: 1.45;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.save-modal-textarea:focus { border-color: #78a7d5; box-shadow: 0 0 0 3px rgba(15, 106, 191, 0.14); }
+.save-modal-textarea::placeholder { color: #92a6bc; }
+
+.save-modal-error {
+  margin-top: 10px;
+  border: 1px solid #e8bcc0; border-radius: 8px;
+  background: #fdf0f2; color: #a13c46;
+  padding: 8px 10px; font-size: 12px; font-weight: 700;
+}
+
+.save-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.save-modal-btn {
+  height: 38px; border-radius: 10px; border: 1px solid;
+  padding: 0 14px;
+  font-family: "Manrope", sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: 0.14s ease;
+}
+
+.save-modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.save-modal-btn-primary  { border-color: #2a5ce5; background: linear-gradient(145deg, #3b6bf0, #2a59de); color: #fff; }
+.save-modal-btn-cancel   { border-color: #c5d2e3; background: #f4f7fb; color: #365374; }
+
+/* Confirm modal */
+.confirm-modal-card { max-width: 560px; }
+
+.confirm-modal-badge {
+  display: inline-flex; align-items: center;
+  border: 1px solid #c0d5eb; border-radius: 999px;
+  background: #eef5fc; color: #3e6386;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 10px; margin-bottom: 10px;
+}
+
+.confirm-modal-danger .confirm-modal-badge { border-color: #e9bdc2; background: #fdf0f2; color: #a0414b; }
+.confirm-modal-btn-danger { border-color: #cf4e5a; background: linear-gradient(145deg, #e35f6a, #c94855); color: #fff; }
+
+@keyframes aiPulse {
+  0% { box-shadow: 0 0 0 0 rgba(75, 134, 191, 0.42); }
+  70% { box-shadow: 0 0 0 8px rgba(75, 134, 191, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(75, 134, 191, 0); }
+}

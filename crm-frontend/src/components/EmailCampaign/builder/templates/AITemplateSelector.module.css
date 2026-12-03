@@ -1,0 +1,522 @@
+/* AITemplateSelector.module.css */
+
+/* ── Overlay (fond semi-transparent derrière le panneau) ─────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.18s ease;
+}
+
+/* ── Panneau principal ───────────────────────────────────────────────────── */
+.panel {
+  width: min(560px, calc(100vw - 32px));
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 40px 100px rgba(15, 23, 42, 0.32),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  animation: slideUp 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-bottom: 1px solid #dbeafe;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #dbeafe;
+  background: #ffffff;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.backBtn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.backBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.headerCenter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.aiAvatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.aiAvatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.headerTitle {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e3a5f;
+  line-height: 1.2;
+}
+
+.headerSub {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.resetBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #dbeafe;
+  background: #ffffff;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.resetBtn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #3b82f6;
+}
+
+.resetBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Zone de conversation ────────────────────────────────────────────────── */
+.chatArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #f8fafc;
+  scroll-behavior: smooth;
+}
+
+/* ── Bulles ──────────────────────────────────────────────────────────────── */
+.bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 88%;
+  animation: bubbleIn 0.2s ease both;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.bubbleAI {
+  align-self: flex-start;
+}
+
+.bubbleAvatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bubbleAvatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bubbleContent {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.bubbleAI .bubbleContent {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e8eef5;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.bubbleUser .bubbleContent {
+  background: #2563eb;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubbleLine {
+  margin: 0;
+  min-height: 1.2em;
+}
+
+.bubbleLine + .bubbleLine {
+  margin-top: 4px;
+}
+
+/* ── Typing animation ────────────────────────────────────────────────────── */
+.typingBubble {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  min-height: 42px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #93c5fd;
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes dotBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ── Bannière d'erreur ───────────────────────────────────────────────────── */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #ef4444;
+}
+
+.errorBanner svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ── Carte de recommandation ─────────────────────────────────────────────── */
+.recommendCard {
+  border: 2px solid #2563eb;
+  border-radius: 16px;
+  background: #eff6ff;
+  padding: 16px;
+  animation: recommendIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.recommendBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.recommendBadge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.recommendBody {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.recommendIcon {
+  font-size: 32px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.recommendInfo {
+  min-width: 0;
+}
+
+.recommendName {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1e3a5f;
+  margin-bottom: 3px;
+}
+
+.recommendDesc {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.recommendActions {
+  display: flex;
+  gap: 8px;
+}
+
+.useTemplateBtn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.useTemplateBtn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.continueBtn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #bfdbfe;
+  background: #ffffff;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.continueBtn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+/* ── Zone de saisie ──────────────────────────────────────────────────────── */
+.inputArea {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e8eef5;
+  background: #ffffff;
+}
+
+.textarea {
+  flex: 1;
+  resize: none;
+  border: 1.5px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  line-height: 1.5;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.textarea:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.textarea::placeholder {
+  color: #94a3b8;
+}
+
+.sendBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.sendBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sendBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Hint clavier ────────────────────────────────────────────────────────── */
+.hint {
+  margin: 0;
+  padding: 6px 16px 10px;
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+  background: #ffffff;
+}
+
+.hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #dbe3ef;
+  background: #f1f5f9;
+  font-size: 10px;
+  font-family: monospace;
+  color: #64748b;
+}
+
+/* ── Bouton "Trouver avec l'IA" dans TemplateGallery ────────────────────── */
+/* (cette classe est utilisée dans TemplateGallery.module.css,
+    mais on la définit ici pour centraliser les styles IA) */
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes recommendIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .panel {
+    border-radius: 16px;
+    max-height: 94vh;
+  }
+
+  .header {
+    padding: 12px 14px;
+  }
+
+  .chatArea {
+    padding: 14px 14px 8px;
+  }
+
+  .inputArea {
+    padding: 10px 12px;
+  }
+}

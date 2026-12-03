@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CrmMarketing.API/CrmMarketing.API.csproj" />
+  <Project Path="CrmMarketing.Application/CrmMarketing.Application.csproj" />
+  <Project Path="CrmMarketing.Domain/CrmMarketing.Domain.csproj" />
+  <Project Path="CrmMarketing.Infrastructure/CrmMarketing.Infrastructure.csproj" />
+</Solution>

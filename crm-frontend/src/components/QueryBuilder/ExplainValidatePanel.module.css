@@ -1,0 +1,642 @@
+/* ═══════════════════════════════════════════════════════════════
+   ExplainValidatePanel — matches the ai-panel look & feel
+   ═══════════════════════════════════════════════════════════════ */
+
+.panel {
+  width: 360px;
+  min-width: 360px;
+  border-left: 1px solid #c4d4e8;
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #dde8f3;
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.title {
+  color: #123357;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: #62809e;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.closeBtn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #c2d3e5;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #6b8baa;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.closeBtn:hover {
+  background: #edf3fa;
+  color: #123357;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #dde8f3;
+  padding: 0 16px;
+  gap: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 8px 8px;
+  border: none;
+  background: transparent;
+  color: #62809e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+  text-align: center;
+}
+.tab:hover {
+  color: #123357;
+}
+.tabActive {
+  color: #2980e4;
+  border-bottom-color: #2980e4;
+}
+
+/* ── Content area ─────────────────────────────────────────── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.description {
+  color: #5a7a96;
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 16px;
+  color: #7a99b3;
+  font-size: 13px;
+  line-height: 1.55;
+  gap: 10px;
+}
+.emptyIcon {
+  font-size: 32px;
+  opacity: 0.6;
+}
+
+/* ── Action button ────────────────────────────────────────── */
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2980e4 0%, #1a6dd1 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+}
+.actionBtn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Error box ────────────────────────────────────────────── */
+.errorBox {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ── Validate input ───────────────────────────────────────── */
+.validateInputWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.validateActions {
+  display: flex;
+  gap: 10px;
+}
+
+.validateActions .actionBtn {
+  flex: 1;
+}
+
+.validateInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #c4d4e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #123357;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.validateInput:focus {
+  border-color: #2980e4;
+}
+.validateInput::placeholder {
+  color: #a0b5c8;
+  font-style: italic;
+}
+
+.clearBtn {
+  min-width: 84px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #c4d4e8;
+  background: #ffffff;
+  color: #416583;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.clearBtn:hover:not(:disabled) {
+  background: #eef4fb;
+  color: #123357;
+  border-color: #9fb8d2;
+}
+
+.clearBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Result card ──────────────────────────────────────────── */
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d6e4f0;
+  box-shadow: 0 1px 4px rgba(18, 51, 87, 0.06);
+}
+
+.resultSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resultLabel {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #3d6b8e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.matchLabel {
+  color: #16a34a;
+}
+.missingLabel {
+  color: #dc2626;
+}
+.suggestLabel {
+  color: #d97706;
+}
+
+.resultText {
+  font-size: 13px;
+  color: #2c4f6b;
+  line-height: 1.6;
+}
+
+/* ── Condition list ───────────────────────────────────────── */
+.conditionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.conditionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #2c4f6b;
+  line-height: 1.55;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f4f8fc;
+  border: 1px solid #e3edf5;
+}
+.conditionMatch {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+.conditionMissing {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.conditionSuggest {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.conditionBullet {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ── Verdict badge ────────────────────────────────────────── */
+.verdictBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.verdictValid {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.verdictInvalid {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* ── Group detail cards ───────────────────────────────────── */
+.groupsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.groupCard {
+  border: 1px solid #d6e4f0;
+  border-radius: 8px;
+  background: #f9fbfd;
+  overflow: hidden;
+}
+.groupCardNested {
+  border-color: #e3edf5;
+  background: #fff;
+  margin-left: 8px;
+}
+
+.groupToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1A5276;
+  transition: background 0.15s;
+}
+.groupToggle:hover {
+  background: #edf3fa;
+}
+
+.groupToggleIcon {
+  font-size: 11px;
+  color: #62809e;
+  flex-shrink: 0;
+}
+.groupToggleLabel {
+  flex: 1;
+}
+
+.groupBody {
+  padding: 6px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupSummary {
+  font-size: 12px;
+  color: #5a7a96;
+  line-height: 1.5;
+}
+
+.groupDescription {
+  font-size: 13px;
+  color: #2c4f6b;
+  line-height: 1.6;
+  font-style: italic;
+  border-top: 1px solid #e3edf5;
+  padding-top: 6px;
+}
+
+.groupLogic {
+  font-size: 11.5px;
+  color: #62809e;
+  margin-top: 2px;
+}
+.groupLogicLabel {
+  font-weight: 700;
+  color: #3d6b8e;
+}
+
+.subGroupsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ── Scope selector (Validate tab) ────────────────────────── */
+.scopeSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #edf3fa;
+  border-radius: 8px;
+  border: 1px solid #d6e4f0;
+}
+
+.scopeLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d6b8e;
+  white-space: nowrap;
+}
+
+.scopeDropdown {
+  flex: 1;
+  position: relative;
+}
+
+.scopeTrigger {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid #b4c8de;
+  border-radius: 6px;
+  background: #fff;
+  color: #123357;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.scopeTrigger:focus {
+  outline: none;
+  border-color: #2980e4;
+  box-shadow: 0 0 0 2px rgba(41, 128, 228, 0.16);
+}
+
+.scopeTriggerOpen {
+  border-color: #2980e4;
+}
+
+.scopeTriggerText {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.scopeTriggerCaret {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111827;
+  transition: transform 0.16s ease;
+}
+
+.scopeTriggerCaretOpen {
+  transform: rotate(180deg);
+}
+
+.scopeMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #bccfe2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(16, 39, 66, 0.16);
+}
+
+.scopeMenuTree {
+  padding-bottom: 4px;
+}
+
+.scopeMenuNode {
+  display: flex;
+  flex-direction: column;
+}
+
+.scopeChildren {
+  display: flex;
+  flex-direction: column;
+}
+
+.scopeMenuRow {
+  display: flex;
+  align-items: flex-start;
+  min-height: 30px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-right: 6px;
+}
+
+.scopeToggleBtn {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  border: 1px solid #c9d6e5;
+  border-radius: 4px;
+  background: #f3f7fc;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scopeToggleBtn:hover {
+  background: #e6eef8;
+  color: #000;
+  border-color: #adc2d8;
+}
+
+.scopeToggleSpacer {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.scopeNameBtn {
+  flex: 1;
+  min-width: 0;
+  min-height: 26px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  padding: 4px 8px;
+  color: #1e3e62;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  text-align: left;
+}
+
+.scopeNameBtn:hover {
+  background: #eff5fc;
+}
+
+.scopeNameBtnSelected {
+  background: #e4eefb;
+  color: #174a80;
+  font-weight: 700;
+}
+
+.scopeNameText {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.scopeCountText {
+  color: #7188a1;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.scopeIndicator {
+  font-size: 11.5px;
+  color: #2980e4;
+  padding: 4px 0;
+}

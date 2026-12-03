@@ -1,0 +1,296 @@
+/* src/components/EmailCampaign/DraftHistoryTimeline.module.css */
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 9px;
+  border-bottom: 1px solid #f3f4f6;
+  background: #f9fafb;
+  flex-shrink: 0;
+}
+
+.panelTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.closeBtn {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+
+.closeBtn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* ── Body ────────────────────────────────────────────────────────────── */
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+}
+
+/* ── Error / Loading / Empty ─────────────────────────────────────────── */
+.error {
+  font-size: 12px;
+  color: #dc2626;
+  padding: 8px 10px;
+  background: #fef2f2;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+.loading {
+  font-size: 12.5px;
+  color: #9ca3af;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 0;
+  color: #9ca3af;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 22px;
+}
+
+/* ── Timeline ────────────────────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.itemLast .spine .line {
+  display: none;
+}
+
+/* ── Spine (dot + line) ──────────────────────────────────────────────── */
+.spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 22px;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  border: 2px solid transparent;
+}
+
+.dotIcon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.dotCreated {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.dotModified {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.dotDuplicated {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.dotSent {
+  background: #fef9c3;
+  border-color: #fde047;
+}
+
+.line {
+  flex: 1;
+  width: 2px;
+  background: #e5e7eb;
+  margin: 3px 0;
+  min-height: 12px;
+}
+
+/* ── Content ─────────────────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding-bottom: 14px;
+  min-width: 0;
+}
+
+.contentTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.eventLabel {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.label_Created {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.label_Modified {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.label_Duplicated {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.label_SentToAudience {
+  color: #92400e;
+  background: #fef9c3;
+}
+
+.eventDate {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.eventDesc {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 3px 0 0;
+}
+
+/* ── Send Details ────────────────────────────────────────────────────── */
+.sendDetails {
+  margin-top: 6px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 7px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sendAudience {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.sendAudienceIcon {
+  font-size: 11px;
+}
+
+.modeBadge {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.sendKpis {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  color: #374151;
+}
+
+.kpi strong {
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.kpi span {
+  color: #9ca3af;
+  font-size: 10.5px;
+}
+
+.kpiSuccess strong {
+  color: #059669;
+}
+
+.kpiDanger strong {
+  color: #dc2626;
+}
+
+.kpiSep {
+  color: #d1d5db;
+  font-size: 12px;
+}
+
+.campaignRef {
+  font-size: 10.5px;
+  color: #9ca3af;
+  margin-top: 2px;
+}

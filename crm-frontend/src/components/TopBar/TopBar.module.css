@@ -1,0 +1,81 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.25s ease;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logo-icon {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #1175d5, #0a4f94);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800; font-size: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800; font-size: 16px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.logo-accent { color: var(--primary); }
+
+.topbar-sep {
+  font-size: 11px; color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.count-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #c6d9ed;
+  background: var(--primary-soft);
+  color: #2a5177;
+  font-size: 12px; font-weight: 700;
+  white-space: nowrap;
+}
+
+.count-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1180px) {
+  .topbar-right { gap: 8px; }
+  .count-badge  { display: none; }
+}
+
+@media (max-width: 760px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .topbar-right { width: 100%; flex-wrap: wrap; }
+}

@@ -1,0 +1,101 @@
+@startuml
+title Diagramme de paquetage - Sprint 1 - Côté BackEnd
+
+skinparam defaultFontName Times New Roman
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam PackageBorderColor #555555
+skinparam PackageFontStyle bold
+skinparam PackageFontSize 13
+
+package "Couche API\nCrmMarketing.API" as API #D9EAF7 {
+  [Program.cs] as Program
+
+  package "Controllers" as APIControllers #EAF4FB {
+    [AudienceController] as AudienceController
+    [SegmentsController] as SegmentsController
+    [ContactsController] as ContactsController
+    [SystemController] as SystemController
+  }
+
+  package "Infrastructure API" as APIInfrastructure #EAF4FB {
+    [ApiExceptionFilter] as ApiExceptionFilter
+    [DatabaseConnectionGuardFilter] as DatabaseConnectionGuardFilter
+    [DatabaseConnectionStringProvider] as DatabaseConnectionStringProvider
+  }
+}
+
+package "Couche Application\nCrmMarketing.Application" as APP #F8D7DA {
+  package "Interfaces" as AppInterfaces #FCE7E9 {
+    [IAudienceService] as IAudienceService
+    [IAudienceEvaluator] as IAudienceEvaluator
+    [ISegmentTreeService] as ISegmentTreeService
+    [IContactDetailsService] as IContactDetailsService
+  }
+
+  package "DTOs" as AppDtos #FCE7E9 {
+    [SelectionRuleDto] as SelectionRuleDto
+    [SegmentNodeDto] as SegmentNodeDto
+    [Audience DTOs] as AudienceDtos
+    [Contact DTOs] as ContactDtos
+  }
+}
+
+package "Couche Infrastructure\nCrmMarketing.Infrastructure" as INFRA #FFF3CD {
+  package "Persistence" as Persistence #FFF8E1 {
+    [CrmDbContext] as CrmDbContext
+    [EF Core Migrations] as Migrations
+  }
+
+  package "Services" as InfraServices #FFF8E1 {
+    [AudienceService] as AudienceService
+    [SegmentNodeEvaluator] as SegmentNodeEvaluator
+    [SegmentTreeService] as SegmentTreeService
+    [ContactDetailsService] as ContactDetailsService
+  }
+}
+
+package "Couche Domaine\nCrmMarketing.Domain" as DOMAIN #D4EDDA {
+  package "Entities" as DomainEntities #E8F5E9 {
+    [Contact] as Contact
+    [Consent] as Consent
+    [Location] as Location
+    [Visit] as Visit
+    [Product] as Product
+    [Transaction] as Transaction
+    [Booking] as Booking
+    [Survey] as Survey
+    [SegmentNode] as SegmentNode
+    [SegmentNodeRuleCondition] as SegmentNodeRuleCondition
+    [Audience] as Audience
+    [AudienceMember] as AudienceMember
+    [EmailCampaign] as EmailCampaign
+    [EmailLog] as EmailLog
+    [SmsLog] as SmsLog
+  }
+}
+
+database "SQL Server\nCRM Marketing DB" as SqlServer #EEEEEE
+
+Program --> APIControllers : mappe les routes HTTP
+Program --> APIInfrastructure : filtres globaux
+Program --> Persistence : configure EF Core
+Program --> InfraServices : injection de dépendances
+
+APIControllers --> AppInterfaces : utilise les contrats
+APIControllers --> AppDtos : reçoit / retourne les DTOs
+
+InfraServices ..|> AppInterfaces : implémente
+InfraServices --> AppDtos : transforme les données
+InfraServices --> Persistence : accès aux données
+InfraServices --> DomainEntities : manipule les entités
+Persistence --> DomainEntities : mappe les tables
+Persistence --> SqlServer : requêtes SQL
+
+AppInterfaces --> AppDtos : contrats applicatifs
+
+@enduml

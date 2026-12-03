@@ -1,0 +1,213 @@
+@startuml
+title Diagramme des classes persistantes - Sprint 1 - Côté BackEnd
+
+skinparam defaultFontName Times New Roman
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #444444
+skinparam ClassFontSize 12
+skinparam ClassBackgroundColor #FDFDFD
+hide methods
+left to right direction
+
+package "CrmMarketing.Domain.Entities" as Domain #D4EDDA {
+
+class Contact <<Entity>> {
+  +ContactId : int <<PK>>
+  +FirstName : string?
+  +LastName : string?
+  +Email : string?
+  +Mobile : string?
+  +Gender : string?
+  +BirthDate : DateTime?
+  +AddressLine1 : string?
+  +City : string?
+  +Country : string?
+  +CreatedAt : DateTime
+  +FavouriteLocationId : int? <<FK>>
+  +PreferredLocationId : int? <<FK>>
+  +GdprStatus : string?
+}
+
+class Consent <<Entity>> {
+  +ConsentId : int <<PK>>
+  +ContactId : int <<FK>>
+  +OptInEmail : bool
+  +OptInSms : bool
+  +OptInMail : bool
+  +OptInPhone : bool
+  +UnsubscribedAt : DateTime?
+  +UpdatedAt : DateTime
+}
+
+class Location <<Entity>> {
+  +LocationId : int <<PK>>
+  +LocationName : string
+  +AddressLine1 : string?
+  +City : string?
+  +Country : string?
+}
+
+class Visit <<Entity>> {
+  +VisitId : int <<PK>>
+  +ContactId : int <<FK>>
+  +LocationId : int? <<FK>>
+  +VisitDateTime : DateTime
+  +DwellMinutes : int?
+}
+
+class Product <<Entity>> {
+  +ProductId : int <<PK>>
+  +ProductName : string
+  +UnitPrice : decimal?
+  +ProductImageUrl : string?
+}
+
+class Transaction <<Entity>> {
+  +TransactionId : int <<PK>>
+  +ContactId : int <<FK>>
+  +TransactionDateTime : DateTime
+  +TotalCost : decimal
+  +ProductId : int? <<FK>>
+  +IsGiftCard : bool
+}
+
+class Booking <<Entity>> {
+  +BookingId : int <<PK>>
+  +ContactId : int <<FK>>
+  +BookingDateTime : DateTime
+  +VisitDateTime : DateTime?
+  +LocationId : int? <<FK>>
+  +Covers : int?
+  +BookingType : string?
+}
+
+class Survey <<Entity>> {
+  +SurveyId : int <<PK>>
+  +ContactId : int <<FK>>
+  +Status : string
+  +SurveyDateTime : DateTime
+}
+
+class SegmentNode <<Entity>> {
+  +NodeCode : int <<PK>>
+  +ParentNodeCode : int? <<FK>>
+  +NodeName : string
+  +NodeDescription : string?
+  +NodeKind : string
+  +SortOrder : int
+  +IsActive : bool
+  +IsPopupEnabled : bool
+  +PopupEntityName : string?
+  +PopupFieldName : string?
+  +PopupCalculationType : string?
+  +PopupValueType : string?
+  +PopupUnit : string?
+  +PopupOperators : string?
+  +PopupDbColumn : string?
+  +PopupDbFilterValue : string?
+}
+
+class SegmentNodeRuleCondition <<Entity>> {
+  +ConditionId : int <<PK>>
+  +NodeCode : int <<FK>>
+  +GroupLogic : string
+  +EntityName : string
+  +FieldName : string
+  +CalculationType : string
+  +Operator : string
+  +ValueJson : string?
+  +SortOrder : int
+}
+
+class Audience <<Entity>> {
+  +AudienceId : int <<PK>>
+  +Name : string
+  +RulesJson : string
+  +ContactCount : int
+  +SnapshotDate : DateTime?
+  +CreatedAt : DateTime
+  +UpdatedAt : DateTime?
+  +Description : string?
+  +TagsJson : string?
+}
+
+class AudienceMember <<Entity>> {
+  +AudienceId : int <<PK, FK>>
+  +ContactId : int <<PK, FK>>
+}
+
+class EmailCampaign <<Entity>> {
+  +EmailCampaignId : int <<PK>>
+  +Subject : string
+  +FromName : string
+  +FromEmail : string
+  +HtmlContent : string
+  +PreHeader : string
+  +FilterByOptIn : bool
+  +AudienceName : string?
+  +Description : string?
+  +SourceDraftId : int?
+  +CreatedAt : DateTime
+  +Status : string
+  +TotalRecipients : int
+  +SentCount : int
+  +FailedCount : int
+  +AudienceId : int?
+  +AudienceMode : string?
+}
+
+class EmailLog <<Entity>> {
+  +EmailLogId : int <<PK>>
+  +ContactId : int <<FK>>
+  +EmailCampaignId : int <<FK>>
+  +ToEmail : string
+  +Status : string
+  +SentAt : DateTime
+  +OpenedAt : DateTime?
+  +ClickedAt : DateTime?
+  +Subject : string?
+}
+
+class SmsLog <<Entity>> {
+  +SmsLogId : int <<PK>>
+  +ContactId : int <<FK>>
+  +SentAt : DateTime
+  +Status : string
+  +DeliveredAt : DateTime?
+}
+
+}
+
+Contact "1" -- "0..1" Consent : ContactId
+Contact "1" -- "0..*" Visit : ContactId
+Location "0..1" -- "0..*" Visit : LocationId
+Contact "1" -- "0..*" Transaction : ContactId
+Product "0..1" -- "0..*" Transaction : ProductId
+Contact "1" -- "0..*" Booking : ContactId
+Location "0..1" -- "0..*" Booking : LocationId
+Contact "1" -- "0..*" Survey : ContactId
+Contact "1" -- "0..*" EmailLog : ContactId
+EmailCampaign "1" -- "0..*" EmailLog : EmailCampaignId
+Contact "1" -- "0..*" SmsLog : ContactId
+
+Location "0..1" <-- "0..*" Contact : FavouriteLocationId
+Location "0..1" <-- "0..*" Contact : PreferredLocationId
+
+SegmentNode "0..1" -- "0..*" SegmentNode : ParentNodeCode
+SegmentNode "1" -- "0..*" SegmentNodeRuleCondition : NodeCode
+
+Audience "1" -- "0..*" AudienceMember : AudienceId
+Contact "1" -- "0..*" AudienceMember : ContactId
+
+legend right
+  PK : clé primaire
+  FK : clé étrangère
+  Les entités affichées correspondent au périmètre Sprint 1 :
+  arbre de segmentation, estimation, preview et profil contact.
+endlegend
+
+@enduml

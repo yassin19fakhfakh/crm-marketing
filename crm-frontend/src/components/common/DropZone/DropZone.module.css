@@ -1,0 +1,23 @@
+.drop-zone {
+  border: 2px dashed #bfd1f4;
+  border-radius: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  font-size: 14px; color: #8092aa;
+  background: #fbfcff;
+  transition: 0.15s ease;
+  margin-top: 10px;
+}
+
+.drop-zone.over,
+.drop-zone:hover {
+  border-color: #83a8ea;
+  color: #2f62cf;
+  background: #eff5ff;
+}
+
+.drop-plus { font-size: 18px; font-weight: 500; }
+
+.drop-zone-inline { min-height: 48px; margin-top: 12px; font-size: 12px; }
